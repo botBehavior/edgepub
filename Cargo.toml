@@ -1,0 +1,24 @@
+[package]
+name = "edgepub"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Deploy a static site to Cloudflare Workers static assets from Rust: versioned, verified, rolled back on failure."
+authors = ["botBehavior"]
+repository = "https://github.com/botBehavior/edgepub"
+homepage = "https://botbehavior.dev"
+readme = "README.md"
+keywords = ["cloudflare", "workers", "static-site", "deploy", "cli"]
+categories = ["command-line-utilities", "web-programming"]
+publish = false
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "multipart", "http2"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+toml = "0.8"
+walkdir = "2"
